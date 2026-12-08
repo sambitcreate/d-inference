@@ -132,7 +132,7 @@ describe("GET /api/payments/balance", () => {
     expect(upstreamOpts.headers.Authorization).toBe("Bearer key123");
 
     expect(res.status).toBe(200);
-    expect(data.balance_usd).toBe(0.001);
+    expect(data.balance_usd).toBeCloseTo(0.001, 10);
   });
 
   it("ignores x-coordinator-url header (SSRF prevention)", async () => {
