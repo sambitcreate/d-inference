@@ -43,7 +43,7 @@ describe("verifyCertificateChain", () => {
         initialSteps = steps;
       }
     });
-    expect(initialSteps.length).toBe(5);
+    expect(initialSteps).toHaveLength(5);
     // First step should be running (it's the one that finds insufficient certs)
     expect(initialSteps[0].status).toBe("running");
   });
@@ -65,8 +65,8 @@ describe("Apple Root CA", () => {
     // The PEM should contain the expected subject CN
     // We verify this by checking the module loads without error
     // (the PEM is parsed at verification time, not import time)
-    const module = await import("@/lib/cert-verify");
-    expect(module.verifyCertificateChain).toBeDefined();
-    expect(typeof module.verifyCertificateChain).toBe("function");
+    const certVerify = await import("@/lib/cert-verify");
+    expect(certVerify.verifyCertificateChain).toBeDefined();
+    expect(typeof certVerify.verifyCertificateChain).toBe("function");
   });
 });

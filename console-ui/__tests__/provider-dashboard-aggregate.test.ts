@@ -95,7 +95,7 @@ describe("capacitySegments", () => {
   it("only includes non-zero segments", () => {
     const v = deriveFleetVerdict([baseProvider()], ctx);
     const segs = capacitySegments(v.counts);
-    expect(segs.length).toBe(1);
+    expect(segs).toHaveLength(1);
     expect(segs[0].state).toBe("routable");
   });
 });
